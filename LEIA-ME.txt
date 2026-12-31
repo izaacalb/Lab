@@ -1,0 +1,40 @@
+LAB 7    •    Um canto de BH, só pra nós
+
+PREPARAR A SURPRESA
+
+1. Publique o projeto privado conforme as instruções abaixo. No celular, abra o endereço HTTPS do jogo e toque em Entrar na LAB. Use a senha LAB_A.
+2. Toque no retrato no alto da tela e depois em Escrever dedicatória. Escreva até 140 caracteres e, se quiser, assine com até 38 caracteres. Toque em Prévia para ver a cena final. Volte ao texto e toque em Salvar. Se preferir, já tem uma mensagem pronta.
+3. Mande a ela o endereço do jogo e, em particular, a senha LAB_B. Quem entra com LAB_B usa o visual lilás e não vê a edição da carta. Cada pessoa usa uma senha diferente. A sala funciona mesmo se só uma pessoa estiver conectada.
+4. Comecem pelo Jardim VIP. Toquem no lírio iluminado para encontrar uma foto. Cada ambiente guarda um lírio e cada descoberta vale para os dois. Depois do quarto, a carta fica disponível para os dois, mesmo depois de fechar e abrir a sala.
+
+Para experimentar o caminho inteiro antes de convidá-la, use a cópia separada LAB-7.html em um navegador no computador. A busca online continua de onde vocês pararam. A prévia da carta não marca os lírios. O que você escrever no HTML local fica apenas naquele navegador e não vai para a sala online.
+
+PUBLICAR O PROJETO NA VERCEL
+
+• Mantenha o ZIP privado. A pasta api traz as quatro fotos originais dentro de sala.js. Não envie a pasta para um repositório público. A cópia separada LAB-7.html contém as fotos sem senha. Não publique esse arquivo nem o coloque dentro de public.
+• Extraia o ZIP. A pasta do projeto contém api, public e vercel.json. Use essa pasta como raiz na Vercel. Se usar Git, importe um repositório privado. Escolha o tipo Other, sem comando de build. A saída é public, conforme vercel.json. Mantenha api fora de public.
+• No projeto da Vercel, cadastre as quatro variáveis de ambiente a seguir antes de publicar. Os valores devem ficar apenas nas configurações do servidor.
+
+  LAB_A                       Senha longa e exclusiva de quem escreve a carta.
+  LAB_B                       Outra senha longa, diferente da primeira.
+  UPSTASH_REDIS_REST_URL      URL REST de um banco Upstash Redis privado.
+  UPSTASH_REDIS_REST_TOKEN    Token REST de leitura e escrita desse banco.
+
+• Faça o deploy ou publique novamente após mudar as variáveis. Se você mantiver o banco da LAB 6, o álbum anterior será preservado. Use um banco separado para cada casal. Não reutilize o projeto público de outra pessoa.
+• Abra a URL HTTPS em uma versão atual do Chrome no Android ou do Safari no iPhone. Para criar um atalho com o ícone de lírio, use a opção de adicionar à tela de início no menu do navegador ou de compartilhamento. O jogo é um site e precisa de conexão para jogar a dois. Se o navegador de um aplicativo de mensagens limitar o teclado ou o áudio, abra o link diretamente no navegador.
+• Se vir uma mensagem pedindo senhas e Redis, confira se as quatro variáveis estão ativas no ambiente publicado e faça outro deploy. “Explorar sem senha” permite visitar o cenário ilustrado sem acesso às fotos do casal, à mensagem personalizada, ao álbum remoto e ao chat da sala.
+
+JOGAR PELO TOQUE
+
+• Toque no piso para andar e em uma porta para atravessar. Amplie com a lupa ou afastando dois dedos. Arraste a cena ampliada com um dedo e toque na lupa para voltar. Na horizontal, os controles vão para as laterais.
+• O botão Lírios mostra os ambientes que faltam. Toque em um lugar ainda não encontrado para iluminar a porta ou o lírio. Os lugares completos permitem rever a lembrança. Depois dos quatro, o botão passa a se chamar Carta.
+• No VIP, toque nas fotos, nas cachorrinhas, na bancada de sushi, no freezer ou na penteadeira. Em Ações, você também pode pegar e entregar um lírio, dançar, fazer a pose da foto ou brindar. No terraço, sente no banco e toque no céu para mandar uma estrela cadente. No fliperama, acerte três vezes no verde para ganhar uma coroa.
+• Em Visual, a aba Das fotos tem três combinações. Também dá para trocar as peças, testar a pose e salvar o próprio visual. No Álbum, deslize para mudar de foto. Use Mostrar no VIP para projetá-la para quem estiver no jardim. As quatro fotos iniciais ficam no projeto. Há espaço para mais 12 lembranças de vocês.
+• No ícone de música, escolha arquivos de áudio do aparelho que possam ser tocados no navegador. O volume é controlado no celular. A fila dura até fechar ou recarregar a página e é individual. O atalho para a playlist abre o Spotify à parte. O jogo não inclui gravações dos artistas.
+• Abra Chat para conversar mesmo em ambientes diferentes. A conversa registra falas e ações. No modo local, use as duas setas para alternar entre os personagens.
+
+PRIVACIDADE E DADOS
+
+A capa ilustrada e a prévia sem senha podem ser vistas por quem tiver o endereço. As fotos do projeto são enviadas ao navegador após a entrada com uma das senhas. A edição da dedicatória online fica com LAB_A. A mensagem personalizada só é liberada para LAB_B depois dos quatro lírios. Os arquivos do projeto contêm as imagens e devem ficar em local privado.
+
+Fotos e textos adicionados online ficam no Redis e os dois jogadores podem apagar essas novas lembranças. Guarde os originais à parte. Os lírios e a carta também ficam no Redis. O chat guarda até 60 registros e expira após 24 horas sem novas falas ou ações. A presença expira após 12 segundos sem atualização. Recarregar a página encerra a sessão. Durante o jogo, a comunicação periódica consome cotas da hospedagem e do banco. Aguarde a indicação de envio do chat desaparecer antes de fechar a página.
