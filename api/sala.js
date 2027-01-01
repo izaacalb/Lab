@@ -1,7 +1,10 @@
 module.exports=async(req,res)=>{
 res.setHeader('Cache-Control','private, no-store, max-age=0')
+if(req.method==='GET')return res.status(200).json({versao:'LAB 7.1'})
 if(req.method!=='POST')return res.status(405).end()
-const {LAB_A,LAB_B,UPSTASH_REDIS_REST_URL:url,UPSTASH_REDIS_REST_TOKEN:token}=process.env
+// A senha nova substitui a anterior. O perfil e o histórico continuam os mesmos.
+const LAB_A=process.env.LAB_IZAAC===undefined ? process.env.LAB_A : process.env.LAB_IZAAC.trim()
+const {LAB_B,UPSTASH_REDIS_REST_URL:url,UPSTASH_REDIS_REST_TOKEN:token}=process.env
 if(!url||!token||!LAB_A||!LAB_B||LAB_A===LAB_B)return res.status(503).end()
 const {key,p}=req.body||{}
 const i=key===LAB_A?0:key===LAB_B?1:-1
